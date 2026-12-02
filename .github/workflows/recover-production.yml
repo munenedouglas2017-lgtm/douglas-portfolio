@@ -1,0 +1,46 @@
+name: Recover verified production source
+
+on:
+  push:
+    branches:
+      - recovery/production-2026-12-03
+    paths:
+      - .github/workflows/recover-production.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out recovery branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Verify source, prepare ZIP and recovery report
+        run: python3 scripts/recover_production.py
+      - name: Validate archive checksum
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          m=json.loads(pathlib.Path("RECOVERY_MANIFEST.json").read_text())
+          p=pathlib.Path(m["zip_name"])
+          sha=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert sha == m["expected_zip_sha256"], (sha,m["expected_zip_sha256"])
+          print("ZIP SHA-256 VERIFIED:",sha)
+          PY
+      - name: Commit production files and ZIP to GitHub recovery branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/ README.md RECOVERY_MANIFEST.json RECOVERY_REPORT.json Douglas-Portfolio-Complete-Source.zip
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+            exit 0
+          fi
+          git commit -m "Recover complete verified production snapshot and ZIP [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
