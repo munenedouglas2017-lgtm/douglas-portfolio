@@ -1,0 +1,92 @@
+{
+  "source": "Vercel production deployment",
+  "production_url": "https://douglas-portfolio-xi.vercel.app/",
+  "deployment_id": "dpl_9kJjCLqQ8UVgD3uNFx47mVc9agUi",
+  "deployment_created_at_ms": 1795894479275,
+  "file_count": 16,
+  "raw_bytes": 851631,
+  "zip_name": "Douglas-Portfolio-Complete-Source.zip",
+  "expected_zip_sha256": "3f2e6051149c583fc8d75fc172c80b21f0265b191789bf80b96eb6005bb2d467",
+  "files": [
+    {
+      "path": "Douglas_Kariuki_Munene_CV.pdf",
+      "sha1": "ba354ec2b8348db4658d6fab36b1c595f28c1e5e",
+      "bytes": 5158
+    },
+    {
+      "path": "assets/dm-logo.png",
+      "sha1": "73749542f39f8563716851cb1ea617006845c6e0",
+      "bytes": 13239
+    },
+    {
+      "path": "assets/douglas-portrait.png",
+      "sha1": "4952aef625a4de61a7b1cea5e9416a9b245cfdfa",
+      "bytes": 697643
+    },
+    {
+      "path": "assets/md-creator-hub-live.avif",
+      "sha1": "14c7b109e49e31c6ac3c266bd699c7f306bd5b79",
+      "bytes": 25600
+    },
+    {
+      "path": "assets/tamchic-live.avif",
+      "sha1": "076bc72ddfc92c2f4d5c131fe40cd1d10baccc26",
+      "bytes": 19760
+    },
+    {
+      "path": "index.html",
+      "sha1": "d1bfe4e23a88aaf8f0f7cf37c5cb63b9b7698d58",
+      "bytes": 19373
+    },
+    {
+      "path": "portfolio-data/projects.json",
+      "sha1": "d9b26371e509313037bc042ae46e63342c345780",
+      "bytes": 5684
+    },
+    {
+      "path": "security/bimadesk.html",
+      "sha1": "a9bdf3ad0020a803c63aad09cfc96bd376ea97bc",
+      "bytes": 8163
+    },
+    {
+      "path": "security/case.css",
+      "sha1": "657968624e89c2b12aaf32e5623d3c8acd649b0e",
+      "bytes": 1821
+    },
+    {
+      "path": "security/md-creator-hub.html",
+      "sha1": "f37bab77af6a75a9b85959273dd661ea03c67963",
+      "bytes": 8228
+    },
+    {
+      "path": "security/security-engineering.html",
+      "sha1": "ed0f3981adfc7d61bd32152048c9b33cc3371d1b",
+      "bytes": 13294
+    },
+    {
+      "path": "site.webmanifest",
+      "sha1": "db34c1fc3042ce8b00a84f6c45e15af742d2df1e",
+      "bytes": 284
+    },
+    {
+      "path": "style.css",
+      "sha1": "af3ad79734e0be69dfebbf335b5d7ccb664e2eec",
+      "bytes": 17249
+    },
+    {
+      "path": "vercel.json",
+      "sha1": "b2755470b74f885265398190399036d9ad738476",
+      "bytes": 1148
+    },
+    {
+      "path": "work.css",
+      "sha1": "b2f7ae786a4b503d4e2708b59c04d619d73ce9f5",
+      "bytes": 5022
+    },
+    {
+      "path": "work.html",
+      "sha1": "20787ee0004d3e22bb77fce83349d98cc10533d4",
+      "bytes": 9965
+    }
+  ]
+}
