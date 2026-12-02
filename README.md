@@ -1,13 +1,10 @@
-# Douglas Portfolio
+# Douglas Portfolio - recovered production source
 
-Professional portfolio showcasing cybersecurity, software engineering and technology projects.
+The original deployment files are in src/. To preview, run:
 
-**Live website:** [douglas-portfolio-xi.vercel.app](https://douglas-portfolio-xi.vercel.app/)
+    cd src
+    python3 -m http.server 8000
 
-## Featured work
-
-- MD Creator Hub — creator and agency management platform.
-- BimaDesk — insurance operations and client management platform.
-- Security engineering case studies.
-
-The complete website source migration is pending.
+The ZIP contains the same original 16 deployment files under src/.
+See RECOVERY_MANIFEST.json and RECOVERY_REPORT.json for checksums.
+No production Vercel deployment was modified.

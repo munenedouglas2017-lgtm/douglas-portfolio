@@ -1,0 +1,58 @@
+
+.more-work-preview{padding:8px 0 42px!important}
+.more-work-inner{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;display:flex;justify-content:space-between;align-items:center;gap:28px}
+.more-work-inner h2{font-size:clamp(25px,3.2vw,38px);line-height:1.1;letter-spacing:-.05em;margin:7px 0 11px}
+.more-work-inner p{color:var(--muted);font-size:13px;line-height:1.7;max-width:680px;margin:0}
+.more-work-link{background:var(--black);color:#fffdf8;text-decoration:none;border-radius:99px;padding:14px 19px;font-size:12px;font-weight:800;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.review-stamp{font-size:10px;color:var(--muted);padding:17px 0 32px}
+.directory-page .directory-hero{padding:68px 0 52px}
+.directory-hero h1{max-width:900px;font-size:clamp(45px,7vw,89px);letter-spacing:-.065em;line-height:.98;margin:15px 0 24px}
+.directory-hero p{font-size:16px;line-height:1.75;max-width:800px;color:var(--muted);margin:0}
+.directory-meta{border-top:1px solid var(--line);margin-top:35px;padding-top:17px;display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:11px;font-weight:750}
+.directory-meta a,.directory-disclosure a{color:var(--gold-deep)}
+.directory-content{padding:5px 0 85px}
+.directory-section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:23px}
+.directory-section-head h2{font-size:clamp(35px,4vw,54px);line-height:1;letter-spacing:-.055em;margin:7px 0 0}
+.directory-section-head>p{font-size:12px;color:var(--muted);max-width:320px;margin:0}
+.directory-secondary{margin-top:62px}
+.directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.dir-card{display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:26px}
+.dir-card-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.dir-type{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--gold-deep)}
+.dir-status{border:1px solid var(--line);border-radius:30px;font-size:10px;padding:6px 9px;line-height:1.4;font-weight:750}
+.dir-card h3{font-size:clamp(30px,3.2vw,39px);letter-spacing:-.048em;line-height:1.08;margin:20px 0 11px}
+.dir-description{font-size:13px;line-height:1.72;color:var(--muted);margin:0 0 18px}
+.dir-stack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+.dir-stack span{border-radius:20px;background:var(--soft);padding:7px 10px;font-size:10px;font-weight:700}
+.dir-evidence{border-top:1px solid var(--line);padding:16px 0 0;margin-bottom:15px}
+.dir-evidence strong{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-deep)}
+.dir-evidence p{color:var(--muted);font-size:12px;line-height:1.72;margin:6px 0 0}
+.dir-footer{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.dir-footer small{font-size:9.5px;line-height:1.5;color:var(--muted);max-width:60%}
+.dir-footer a{color:var(--ink);font-size:11px;font-weight:800;text-align:right}
+.directory-disclosure{max-width:850px;margin-top:45px;border-top:1px solid var(--line);padding-top:25px}
+.directory-disclosure strong{font-size:13px}
+.directory-disclosure p{font-size:12px;color:var(--muted);line-height:1.8}
+.evidence-update{margin:15px 0 24px;border-left:3px solid #ae8b46;background:#f4eee0;border-radius:10px;padding:17px 19px;color:#2d2b25;font-size:12.5px;line-height:1.7}
+.evidence-update strong{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#805c21}
+.evidence-update p{margin:7px 0}
+.evidence-update a{color:#76531e;font-weight:800}
+:focus-visible{outline:3px solid #957335;outline-offset:3px}
+@media(max-width:920px){.more-work-inner,.directory-section-head{flex-direction:column;align-items:flex-start}.directory-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.directory-page .directory-hero{padding:47px 0 37px}.directory-hero p{font-size:14px}.directory-content{padding-bottom:60px}.directory-section-head h2{font-size:35px}.dir-card{padding:22px;border-radius:19px}.dir-footer{flex-direction:column;align-items:flex-start;gap:12px}.dir-footer small{max-width:100%}.more-work-preview{padding-bottom:35px!important}}
+
+/* Small gold typography darkened for WCAG AA while preserving the approved gold palette. */
+.dir-type,.dir-evidence strong,.directory-page .section-label,.more-work-preview .section-label{color:#80591a}
+.directory-meta a,.directory-disclosure a{color:#80591a}
+
+/* AA small-text contrast while retaining champagne-gold decorative accents. */
+:root{--gold-deep:#80591a}
+.hero .eyebrow{color:#80591a}
+
+/* Accessible muted labels inside the existing project preview illustrations. */
+.project-year{color:#62594b}
+.bima-title small{color:#6f5e45}
+.bima-grid small{color:#655a4c}
+.bima-shell em{color:#80591a}
+.mizani-body>p{color:#565e57}
+.mizani-flow small{color:#515d53}

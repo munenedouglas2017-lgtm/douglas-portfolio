@@ -1,0 +1,54 @@
+{
+  "vercel_deployment_id": "dpl_9kJjCLqQ8UVgD3uNFx47mVc9agUi",
+  "source_file_count": 16,
+  "raw_bytes": 851631,
+  "zip_file": "Douglas-Portfolio-Complete-Source.zip",
+  "zip_bytes": 790935,
+  "zip_sha256": "3f2e6051149c583fc8d75fc172c80b21f0265b191789bf80b96eb6005bb2d467",
+  "source_files": [
+    "Douglas_Kariuki_Munene_CV.pdf",
+    "assets/dm-logo.png",
+    "assets/douglas-portrait.png",
+    "assets/md-creator-hub-live.avif",
+    "assets/tamchic-live.avif",
+    "index.html",
+    "portfolio-data/projects.json",
+    "security/bimadesk.html",
+    "security/case.css",
+    "security/md-creator-hub.html",
+    "security/security-engineering.html",
+    "site.webmanifest",
+    "style.css",
+    "vercel.json",
+    "work.css",
+    "work.html"
+  ],
+  "verification": {
+    "page_links": {
+      "index.html": {
+        "links_checked": 34,
+        "missing": 0
+      },
+      "work.html": {
+        "links_checked": 22,
+        "missing": 0
+      },
+      "security/bimadesk.html": {
+        "links_checked": 10,
+        "missing": 0
+      },
+      "security/md-creator-hub.html": {
+        "links_checked": 10,
+        "missing": 0
+      },
+      "security/security-engineering.html": {
+        "links_checked": 13,
+        "missing": 0
+      }
+    },
+    "projects": 7,
+    "pdf_header": "PASS",
+    "secret_pattern_scan": "PASS"
+  },
+  "production_deployment_modified": false
+}
