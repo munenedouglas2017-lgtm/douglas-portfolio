@@ -1,0 +1,87 @@
+name: Deploy Douglas portfolio
+
+on:
+  push:
+    branches: [deploy]
+    paths:
+      - "src/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: douglas-portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Package static site
+        run: tar -czf "$RUNNER_TEMP/douglas-portfolio-$GITHUB_SHA.tar.gz" -C src .
+
+      - name: Upload and publish release over SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          SITE_HOST: douglasmunene.mdcreatorhub.com
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOST:?Set the DEPLOY_HOST environment secret}"
+          : "${DEPLOY_USER:?Set the DEPLOY_USER environment secret}"
+          : "${DEPLOY_SSH_KEY:?Set the DEPLOY_SSH_KEY environment secret}"
+          : "${DEPLOY_KNOWN_HOSTS:?Set the DEPLOY_KNOWN_HOSTS environment secret}"
+          : "${DEPLOY_PATH:?Set the DEPLOY_PATH environment secret}"
+          [[ "$DEPLOY_PATH" == "/srv/douglas-portfolio" ]]
+
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          archive="$RUNNER_TEMP/douglas-portfolio-$GITHUB_SHA.tar.gz"
+          scp -i "$HOME/.ssh/deploy_key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "$archive" "$DEPLOY_USER@$DEPLOY_HOST:/tmp/douglas-portfolio-$GITHUB_SHA.tar.gz"
+
+          printf -v remote_command 'DEPLOY_PATH=%q GITHUB_SHA=%q SITE_HOST=%q bash -s' \
+            "$DEPLOY_PATH" "$GITHUB_SHA" "$SITE_HOST"
+          ssh -i "$HOME/.ssh/deploy_key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" "$remote_command" <<'REMOTE'
+          set -euo pipefail
+          release="$DEPLOY_PATH/releases/$GITHUB_SHA"
+          previous_target="$(readlink "$DEPLOY_PATH/current" 2>/dev/null || true)"
+          mkdir -p "$release"
+          tar -xzf "/tmp/douglas-portfolio-$GITHUB_SHA.tar.gz" -C "$release"
+          rm -f "/tmp/douglas-portfolio-$GITHUB_SHA.tar.gz"
+          test -f "$release/index.html"
+
+          ln -sfn "$release" "$DEPLOY_PATH/current.next"
+          mv -Tf "$DEPLOY_PATH/current.next" "$DEPLOY_PATH/current"
+          if ! curl --fail --silent --show-error --max-time 10 \
+            -H "Host: $SITE_HOST" http://127.0.0.1/ >/dev/null; then
+            if [ -n "$previous_target" ]; then
+              ln -sfn "$previous_target" "$DEPLOY_PATH/current.next"
+              mv -Tf "$DEPLOY_PATH/current.next" "$DEPLOY_PATH/current"
+            else
+              rm -f "$DEPLOY_PATH/current" "$DEPLOY_PATH/current.next"
+            fi
+            echo "Portfolio health check failed; restored the previous release when available." >&2
+            exit 1
+          fi
+          REMOTE
